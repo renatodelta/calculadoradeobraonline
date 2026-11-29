@@ -1,0 +1,49 @@
+name: Calculadora de Obra - Nova Calculadora a Cada 2 Semanas
+
+on:
+  schedule:
+    # 09:00 (horario de Brasilia, UTC-3) as tercas-feiras (o script garante intervalo >= 13 dias)
+    - cron: '0 12 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-calculator:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate and publish new calculator
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+        run: python scripts/generate_calculator.py
+
+      - name: Commit and push to main
+        run: |
+          git config user.name "Calculadora de Obra Bot"
+          git config user.email "bot@calculadoradeobraonline.com.br"
+          git add calculadoras/ index.html sitemap.xml data/calculadoras_history.json
+          if git diff --staged --quiet; then
+            echo "Nenhuma alteracao para commitar."
+          else
+            git commit -m "feat(calculadoras): publica nova calculadora automatica"
+            git pull --rebase origin main
+            git push origin main
+          fi

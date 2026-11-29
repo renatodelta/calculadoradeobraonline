@@ -138,19 +138,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Watch for dynamic calculation result updates
     const setupResultObserver = () => {
-        const targetIds = ["resultado", "resultado-agua-obra"];
-        targetIds.forEach(id => {
-            const target = document.getElementById(id);
-            if (target) {
-                const observer = new MutationObserver(() => {
-                    observer.disconnect();
-                    addCopyButton(target);
-                    observer.observe(target, { childList: true, subtree: true });
-                });
-                observer.observe(target, { childList: true, subtree: true });
-                // Check once initially
+        const targets = new Set();
+        ["resultado", "resultado-agua-obra"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) targets.add(el);
+        });
+        document.querySelectorAll(".calculator-result").forEach(el => targets.add(el));
+
+        targets.forEach(target => {
+            const observer = new MutationObserver(() => {
+                observer.disconnect();
                 addCopyButton(target);
-            }
+                observer.observe(target, { childList: true, subtree: true });
+            });
+            observer.observe(target, { childList: true, subtree: true });
+            // Check once initially
+            addCopyButton(target);
         });
     };
 
