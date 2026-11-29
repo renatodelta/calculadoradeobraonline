@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "argamassa-m2",
+    "name": "Calculadora de Obra Online",
+    "auto_generated": false,
+    "published_at": "2026-03-26"
+  },
+  {
+    "slug": "concreto",
+    "name": "Calculadora de Obra Online",
+    "auto_generated": false,
+    "published_at": "2026-03-26"
+  },
+  {
+    "slug": "consumo-agua-obra",
+    "name": "Calculadora de Consumo de Água na Obra",
+    "auto_generated": false,
+    "published_at": "2026-03-26"
+  },
+  {
+    "slug": "piso",
+    "name": "Calculadora de Obra Online",
+    "auto_generated": false,
+    "published_at": "2026-03-26"
+  },
+  {
+    "slug": "reboco",
+    "name": "Calculadora de Obra Online",
+    "auto_generated": false,
+    "published_at": "2026-03-26"
+  },
+  {
+    "slug": "tijolos",
+    "name": "Calculadora de Obra Online",
+    "auto_generated": false,
+    "published_at": "2026-03-26"
+  },
+  {
+    "slug": "tinta",
+    "name": "Calculadora de Tinta",
+    "auto_generated": true,
+    "published_at": "2026-11-28"
+  }
+]
