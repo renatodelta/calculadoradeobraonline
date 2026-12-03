@@ -843,6 +843,12 @@ html[data-theme="dark"] #resultado-agua-obra li {
     font-size: 1.05rem;
 }
 
+.article-content p,
+.article-content li {
+    text-align: justify;
+    hyphens: auto;
+}
+
 .about ul,
 .section ul,
 .article-content ul,
