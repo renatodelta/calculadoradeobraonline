@@ -298,7 +298,9 @@ def render_calculator_html(
     )
 
     rel_calcs_html = "\n".join(
-        f'            <li><a href="{html.escape(c["slug"])}">{html.escape(c["name"])}</a></li>'
+        f'            <li><a href="{html.escape(c["slug"])}">{html.escape(c["name"])}</a>'
+        + (f' — {html.escape(c["description"])}' if c.get("description") else "")
+        + "</li>"
         for c in existing_calcs[:4]
         if c["slug"] != slug
     )

@@ -116,22 +116,56 @@ def call_gemini_json(api_key: str, prompt: str, models_to_try: list[str], temper
     raise RuntimeError(f"Nenhum modelo Gemini funcionou. Último erro: {last_err}")
 
 
+def _extract_calculator_name(content: str, slug: str) -> str:
+    content_no_header = re.sub(r"<header\b[^>]*>.*?</header>", "", content, flags=re.DOTALL | re.IGNORECASE)
+    h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", content_no_header, re.DOTALL | re.IGNORECASE)
+    h1_text = html.unescape(strip_html(h1_match.group(1))).strip() if h1_match else ""
+    h1_text = re.sub(r"\s+", " ", h1_text)
+
+    title_match = re.search(r"<title>(.*?)</title>", content, re.DOTALL | re.IGNORECASE)
+    title_text = html.unescape(strip_html(title_match.group(1))).strip() if title_match else ""
+    title_short = re.split(r"\s*[|:]\s*", title_text)[0].strip() if title_text else ""
+    title_short = re.sub(r"\s+", " ", title_short)
+
+    if h1_text and ":" not in h1_text and h1_text.lower() != "calculadora de obra online":
+        return h1_text
+    if title_short and title_short.lower() != "calculadora de obra online":
+        return title_short
+    if h1_text and h1_text.lower() != "calculadora de obra online":
+        return h1_text.split(":", 1)[0].strip()
+    return slug.replace("-", " ").title()
+
+
+def _extract_calculator_description(content: str) -> str:
+    desc_match = re.search(
+        r'<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']',
+        content,
+        re.DOTALL | re.IGNORECASE,
+    )
+    if not desc_match:
+        return ""
+    desc = html.unescape(desc_match.group(1))
+    desc = re.sub(r"\s+", " ", desc).strip()
+    first_sentence = re.match(r"^(.+?[.!])(?:\s|$)", desc)
+    if first_sentence:
+        return first_sentence.group(1).strip()
+    return desc
+
+
 def discover_calculators() -> list[dict[str, str]]:
     """Lista todas as calculadoras existentes em calculadoras/*.html."""
     calc_dir = ROOT_DIR / "calculadoras"
     calculators: list[dict[str, str]] = []
     for path in sorted(calc_dir.glob("*.html")):
         content = path.read_text(encoding="utf-8", errors="ignore")
-        h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", content, re.DOTALL | re.IGNORECASE)
-        title_match = re.search(r"<title>(.*?)</title>", content, re.DOTALL | re.IGNORECASE)
-        name = (
-            html.unescape(strip_html(h1_match.group(1))).strip()
-            if h1_match
-            else html.unescape(strip_html(title_match.group(1))).strip()
-            if title_match
-            else path.stem
-        )
-        calculators.append({"slug": path.stem, "name": name, "url": f"/calculadoras/{path.stem}"})
+        name = _extract_calculator_name(content, path.stem)
+        description = _extract_calculator_description(content)
+        calculators.append({
+            "slug": path.stem,
+            "name": name,
+            "description": description,
+            "url": f"/calculadoras/{path.stem}",
+        })
     return calculators
 
 

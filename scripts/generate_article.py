@@ -151,7 +151,10 @@ def build_generation_prompt(
 ) -> str:
     titles_str = "\n".join(f"- {t}" for t in existing_titles)
     topics_str = "\n".join(f"- {t}" for t in candidate_topics[:12])
-    calcs_str = "\n".join(f"- slug: `{c['slug']}` | nome: {c['name']}" for c in calculators)
+    calcs_str = "\n".join(
+        f"- slug: `{c['slug']}` | nome: {c['name']} | descrição: {c.get('description', '')}"
+        for c in calculators
+    )
 
     return f"""Você é o editor-chefe técnico do portal Calculadora de Obra Online (https://calculadoradeobraonline.com.br/), um site brasileiro de engenharia prática, construção civil e reformas que ajuda pedreiros, engenheiros, mestres de obras e proprietários a calcular materiais com precisão e evitar desperdícios.
 
@@ -170,7 +173,7 @@ SUGESTÕES DE TEMAS INÉDITOS DE ALTA BUSCA NO GOOGLE (escolha um deles, ou crie
 REGRAS OBRIGATÓRIAS:
 1. O artigo deve ter entre {TARGET_MIN_WORDS} e {TARGET_MAX_WORDS} palavras (limite absoluto: {MIN_WORDS} a {MAX_WORDS} palavras).
 2. Linguagem: Português do Brasil, clara, didática, com números práticos de obra (traços, rendimentos, espessuras, perdas em %), evitando enrolação.
-3. Inclua links HTML contextuais para as calculadoras escolhidas dentro de `intro_paragraphs` ou seções usando o formato relativo exato: `<a href="../calculadoras/SLUG">nome natural</a>` (sem `.html`).
+3. Inclua links HTML contextuais para as calculadoras escolhidas dentro de `intro_paragraphs` ou seções usando o formato relativo exato: `<a href="../calculadoras/SLUG">nome específico da calculadora</a>` (sem `.html`). Nunca use o nome genérico "Calculadora de Obra Online" como texto do link.
 4. Retorne APENAS um JSON válido com exatamente esta estrutura (sem markdown em volta):
 {{
   "topic_summary": "Resumo curto do tema escolhido",
@@ -270,6 +273,22 @@ def render_section(sec: dict[str, Any], idx: int) -> str:
     return "\n".join(parts)
 
 
+def _fix_generic_calculator_links(raw_html: str, calculators_by_slug: dict[str, dict[str, str]]) -> str:
+    def _replace(match: re.Match[str]) -> str:
+        slug = match.group(1)
+        calc = calculators_by_slug.get(slug)
+        if not calc:
+            return match.group(0)
+        return f'<a href="../calculadoras/{html.escape(slug)}">{html.escape(calc["name"])}</a>'
+
+    return re.sub(
+        r'<a\s+href="\.\./calculadoras/([a-z0-9-]+)">\s*Calculadora de Obra Online\s*</a>',
+        _replace,
+        raw_html,
+        flags=re.IGNORECASE,
+    )
+
+
 def render_article_html(
     article: dict[str, Any],
     slug: str,
@@ -303,11 +322,13 @@ def render_article_html(
         for sid, stitle in toc_items
     )
 
-    sections_before_html = "\n\n".join(
-        render_section(sec, i) for i, sec in enumerate(article.get("sections_before_cta", []), start=1)
+    sections_before_html = _fix_generic_calculator_links(
+        "\n\n".join(render_section(sec, i) for i, sec in enumerate(article.get("sections_before_cta", []), start=1)),
+        calculators_by_slug,
     )
-    sections_after_html = "\n\n".join(
-        render_section(sec, i + 10) for i, sec in enumerate(article.get("sections_after_cta", []), start=1)
+    sections_after_html = _fix_generic_calculator_links(
+        "\n\n".join(render_section(sec, i + 10) for i, sec in enumerate(article.get("sections_after_cta", []), start=1)),
+        calculators_by_slug,
     )
 
     table = article.get("comparison_table") or {}
@@ -343,16 +364,26 @@ def render_article_html(
         for f in faqs
     ]
 
-    intro_html = "\n".join(f"                <p>{p}</p>" for p in article.get("intro_paragraphs", []))
-    conclusion_html = "\n".join(f"            <p>{p}</p>" for p in article.get("conclusion", []))
+    intro_html = _fix_generic_calculator_links(
+        "\n".join(f"                <p>{p}</p>" for p in article.get("intro_paragraphs", [])),
+        calculators_by_slug,
+    )
+    conclusion_html = _fix_generic_calculator_links(
+        "\n".join(f"            <p>{p}</p>" for p in article.get("conclusion", [])),
+        calculators_by_slug,
+    )
 
+    primary_desc = primary_calc.get("description", "")
+    primary_desc_suffix = f" — {html.escape(primary_desc)}" if primary_desc else ""
     related_calcs_items = [
-        f'                <li><a href="../calculadoras/{html.escape(primary_slug)}">{html.escape(primary_calc["name"])}</a> (recomendada para este guia)</li>'
+        f'                <li><a href="../calculadoras/{html.escape(primary_slug)}">{html.escape(primary_calc["name"])}</a> (recomendada para este guia){primary_desc_suffix}</li>'
     ]
     for rs in related_slugs[:3]:
         rc = calculators_by_slug[rs]
+        rc_desc = rc.get("description", "")
+        rc_desc_suffix = f" — {html.escape(rc_desc)}" if rc_desc else ""
         related_calcs_items.append(
-            f'                <li><a href="../calculadoras/{html.escape(rs)}">{html.escape(rc["name"])}</a></li>'
+            f'                <li><a href="../calculadoras/{html.escape(rs)}">{html.escape(rc["name"])}</a>{rc_desc_suffix}</li>'
         )
     related_calcs_html = "\n".join(related_calcs_items)
 
