@@ -35,6 +35,22 @@ jobs:
           FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
         run: python scripts/generate_calculator.py
 
+      - name: Audit generated calculator (code and security)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/audit_generated.py --require-ai
+
+      - name: Upload rejected calculator on audit failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rejected-calculator-${{ github.run_id }}
+          path: |
+            calculadoras/
+            index.html
+            sitemap.xml
+          retention-days: 7
+
       - name: Commit and push to main
         run: |
           git config user.name "Calculadora de Obra Bot"
