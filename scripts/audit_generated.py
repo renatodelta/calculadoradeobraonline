@@ -242,6 +242,12 @@ def audit_html_file(path: Path) -> tuple[list[str], list[str]]:
             f"Atributo de evento inline proibido em artigo ({parser.inline_handlers[0][0]}: {parser.inline_handlers[0][1]})"
         )
 
+    if is_article:
+        if re.search(r"<a\b[^>]*href=[\"'][^\"']*calculadoras/[^\"']*[\"'][^>]*>\s*Calculadora de Obra Online\s*</a>", content, re.IGNORECASE):
+            errors.append("Link de calculadora com texto generico 'Calculadora de Obra Online'")
+        if "&lt;a " in content or "&lt;/a&gt;" in content:
+            errors.append("Tag <a> escapada como texto literal (&lt;a ...&gt;) detectada no artigo")
+
     for iframe in parser.iframes:
         src = iframe.get("src", "").strip()
         if src:
