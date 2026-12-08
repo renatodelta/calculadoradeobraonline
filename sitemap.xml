@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://calculadoradeobraonline.com.br/artigos/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -141,6 +141,12 @@
   <url>
     <loc>https://calculadoradeobraonline.com.br/artigos/planejamento-compras-cimento-areia-brita</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://calculadoradeobraonline.com.br/artigos/quantos-sacos-cimento-por-m3-concreto</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
