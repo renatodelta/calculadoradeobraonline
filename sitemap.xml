@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://calculadoradeobraonline.com.br/artigos/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -159,6 +159,12 @@
   <url>
     <loc>https://calculadoradeobraonline.com.br/artigos/como-calcular-cimento-areia-brita-laje</loc>
     <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://calculadoradeobraonline.com.br/artigos/como-calcular-concreto-sapatas-vigas-baldrame</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
