@@ -1,0 +1,62 @@
+name: Calculadora de Obra - Verificacao Semanal de Links de Afiliado
+
+on:
+  schedule:
+    # Toda segunda-feira as 08:00 (horario de Brasilia, UTC-3)
+    - cron: '0 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check affiliate links
+        run: python scripts/check_affiliate_links.py --expected-tag calculadora02-20 --report affiliate-links-report.md
+
+      - name: Open GitHub Issue if any link is broken
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const title = 'Alerta: Links de afiliado com erro';
+            const body = fs.existsSync('affiliate-links-report.md')
+              ? fs.readFileSync('affiliate-links-report.md', 'utf8')
+              : 'A verificação semanal detectou falha em um ou mais links de afiliado.';
+
+            const { data: openIssues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 50,
+            });
+
+            const existing = openIssues.find((issue) => issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }
