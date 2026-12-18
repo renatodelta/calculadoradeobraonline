@@ -1127,6 +1127,51 @@ html[data-theme="dark"] #resultado-agua-obra li {
     text-decoration: none;
 }
 
+.article-tools-box {
+    margin: 28px 0;
+    padding: 20px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.article-tools-box h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+}
+
+.article-tools-box p {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.article-tools-box ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.article-tools-box li {
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.article-tools-box li:last-child {
+    margin-bottom: 0;
+}
+
+.article-tools-note {
+    margin-top: 12px;
+    margin-bottom: 0 !important;
+    font-size: 0.8rem !important;
+    color: var(--text-muted) !important;
+}
+
 /* Footer Section */
 .footer {
     padding: 64px 0 48px;
