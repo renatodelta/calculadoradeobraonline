@@ -8,6 +8,12 @@
     box-sizing: border-box;
 }
 
+html {
+    overflow-x: hidden;
+    max-width: 100%;
+    overscroll-behavior-x: none;
+}
+
 /* Design Tokens & Theme Variables */
 :root {
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -100,6 +106,8 @@ body {
     line-height: 1.6;
     min-height: 100vh;
     overflow-x: hidden;
+    max-width: 100%;
+    overscroll-behavior-x: none;
     -webkit-font-smoothing: antialiased;
     position: relative;
     transition: background-color var(--transition-normal), color var(--transition-normal);
@@ -1344,59 +1352,72 @@ html[data-theme="dark"] #resultado-agua-obra li {
 
 @media (max-width: 767px) {
     .container {
-        padding: 0 16px;
+        padding: 0 12px;
     }
 
     .header .container {
-        height: 64px;
+        height: 60px;
+        padding: 0 14px;
     }
 
     .logo {
-        font-size: 1.05rem;
+        font-size: 1.02rem;
     }
 
     .hero {
-        padding: 24px 0 20px;
+        padding: 12px 0 16px;
     }
 
     .hero .container {
-        padding: 32px 20px;
-        border-radius: var(--radius-lg);
+        padding: 24px 14px;
+        border-radius: var(--radius-md);
     }
 
     .hero h1,
     .hero h2 {
-        font-size: 1.65rem;
-        margin-bottom: 14px;
+        font-size: 1.55rem;
+        margin-bottom: 12px;
     }
 
     .hero p {
-        font-size: 1rem;
-        margin-bottom: 20px;
+        font-size: 0.98rem;
+        margin-bottom: 16px;
     }
 
     .calculators,
-    .calculator,
     .about,
     .section {
-        padding: 32px 0;
+        padding: 24px 0;
+    }
+
+    .calculator {
+        padding: 12px 0 20px;
     }
 
     .calculators h2,
     .calculator h2,
     .about h2 {
-        font-size: 1.45rem;
-        margin-bottom: 18px;
+        font-size: 1.38rem;
+        margin-bottom: 16px;
     }
 
     .calculator .container,
     .calculator-section .container {
-        padding: 24px 18px;
-        border-radius: var(--radius-lg);
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 14px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+    }
+
+    .about .container {
+        padding: 0 14px;
     }
 
     .form-group {
-        margin-bottom: 16px;
+        margin-bottom: 14px;
     }
 
     .form-group input,
@@ -1418,8 +1439,8 @@ html[data-theme="dark"] #resultado-agua-obra li {
     #resultado,
     .calculator-result,
     #resultado-agua-obra {
-        margin-top: 24px;
-        padding: 20px 16px;
+        margin-top: 20px;
+        padding: 18px 14px;
     }
 
     #resultado h3,
@@ -1438,9 +1459,23 @@ html[data-theme="dark"] #resultado-agua-obra li {
         font-size: 0.95rem;
     }
 
+    .article-content {
+        padding: 8px 0 24px;
+    }
+
+    .article-content .container {
+        width: 100%;
+        padding: 0;
+    }
+
     .article-content article {
-        padding: 24px 18px;
-        border-radius: var(--radius-lg);
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 14px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
     }
 
     .article-content h2 {
