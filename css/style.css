@@ -800,6 +800,8 @@ html[data-theme="dark"] .theme-toggle-btn .moon-icon {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
     border-bottom: 1px dashed rgba(0, 0, 0, 0.05);
     padding-bottom: 8px;
 }
@@ -846,7 +848,18 @@ html[data-theme="dark"] #resultado-agua-obra li {
 .article-content p,
 .article-content li {
     text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
     hyphens: auto;
+}
+
+.article-content .article-cta p,
+.article-content .article-tools-box p,
+.article-content .article-tools-note,
+.article-content .article-meta {
+    text-align: left;
+    -webkit-hyphens: none;
+    hyphens: none;
 }
 
 .about ul,
@@ -1326,6 +1339,175 @@ html[data-theme="dark"] #resultado-agua-obra li {
     .calculator .container,
     .calculator-section .container {
         padding: 56px;
+    }
+}
+
+@media (max-width: 767px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .header .container {
+        height: 64px;
+    }
+
+    .logo {
+        font-size: 1.05rem;
+    }
+
+    .hero {
+        padding: 24px 0 20px;
+    }
+
+    .hero .container {
+        padding: 32px 20px;
+        border-radius: var(--radius-lg);
+    }
+
+    .hero h1,
+    .hero h2 {
+        font-size: 1.65rem;
+        margin-bottom: 14px;
+    }
+
+    .hero p {
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+
+    .calculators,
+    .calculator,
+    .about,
+    .section {
+        padding: 32px 0;
+    }
+
+    .calculators h2,
+    .calculator h2,
+    .about h2 {
+        font-size: 1.45rem;
+        margin-bottom: 18px;
+    }
+
+    .calculator .container,
+    .calculator-section .container {
+        padding: 24px 18px;
+        border-radius: var(--radius-lg);
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea,
+    .calculator-form input,
+    .calculator-form select,
+    .select-input {
+        padding: 13px 14px;
+        font-size: 16px;
+    }
+
+    .calculator button,
+    .calculator-form button {
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    #resultado,
+    .calculator-result,
+    #resultado-agua-obra {
+        margin-top: 24px;
+        padding: 20px 16px;
+    }
+
+    #resultado h3,
+    .calculator-result h3,
+    #resultado-agua-obra h3 {
+        font-size: 1.15rem;
+        margin-bottom: 14px;
+    }
+
+    #resultado p,
+    .calculator-result p,
+    #resultado-agua-obra p,
+    #resultado li,
+    .calculator-result li,
+    #resultado-agua-obra li {
+        font-size: 0.95rem;
+    }
+
+    .article-content article {
+        padding: 24px 18px;
+        border-radius: var(--radius-lg);
+    }
+
+    .article-content h2 {
+        font-size: 1.4rem;
+        margin: 28px 0 14px;
+    }
+
+    .article-content h3 {
+        font-size: 1.18rem;
+        margin: 24px 0 12px;
+    }
+
+    .article-content p,
+    .article-content li,
+    .about p,
+    .about li,
+    .section p,
+    .section li {
+        font-size: 1rem;
+    }
+
+    .article-cta,
+    .article-tools-box,
+    .article-toc,
+    .article-summary,
+    .article-reader {
+        padding: 18px 16px;
+        margin: 22px 0;
+    }
+
+    .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .article-content th,
+    .article-content td {
+        padding: 10px 12px;
+        font-size: 0.875rem;
+    }
+
+    .footer {
+        padding: 40px 0 32px;
+        margin-top: 48px;
+    }
+
+    .footer-links {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    #customSize input {
+        width: 100% !important;
+        display: block !important;
+        margin-left: 0 !important;
+        margin-bottom: 10px;
+    }
+
+    #customSize input:last-child {
+        margin-bottom: 0;
+    }
+
+    .article-cta .btn-primary {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
     }
 }
 
