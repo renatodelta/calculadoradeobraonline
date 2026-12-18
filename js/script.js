@@ -158,4 +158,31 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     setupResultObserver();
+
+    // Ensure all Amazon.com.br links carry the site's Associate tag automatically
+    const setupAmazonAffiliateLinks = () => {
+        const amazonTag = "calculadora02-20";
+        document.querySelectorAll('a[href*="amazon.com.br"]').forEach((link) => {
+            try {
+                const url = new URL(link.href);
+                if (!url.hostname.includes("amazon.com.br")) return;
+                if (!url.searchParams.has("tag")) {
+                    url.searchParams.set("tag", amazonTag);
+                    link.href = url.toString();
+                }
+                if (!link.getAttribute("target")) {
+                    link.setAttribute("target", "_blank");
+                }
+                const relValues = new Set((link.getAttribute("rel") || "").split(/\s+/).filter(Boolean));
+                relValues.add("sponsored");
+                relValues.add("noopener");
+                relValues.add("noreferrer");
+                link.setAttribute("rel", Array.from(relValues).join(" "));
+            } catch (_) {
+                // Ignore malformed URLs
+            }
+        });
+    };
+
+    setupAmazonAffiliateLinks();
 });
