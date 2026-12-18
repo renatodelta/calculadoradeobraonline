@@ -367,8 +367,5 @@ def generate_cover_image(api_key: str, image_prompt: str, out_path: Path, title_
         except Exception as exc:
             print(f"[warn] {gm_model} falhou: {exc}")
 
-    if fetch_openverse_photo(out_path, out_path.stem):
-        return
-
     print("[warn] Usando fallback local Pillow para gerar imagem de capa 1280x720.")
     create_fallback_cover(out_path, title_fallback, category_fallback)
