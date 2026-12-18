@@ -344,6 +344,8 @@ def generate_cover_image(api_key: str, image_prompt: str, out_path: Path, title_
                     save_resized_jpg(img_bytes, out_path)
                     print(f"[ok] Imagem gerada via {imagen_model}.")
                     return
+            else:
+                print(f"[warn] {imagen_model} retornou HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as exc:
             print(f"[warn] {imagen_model} falhou: {exc}")
 
@@ -364,6 +366,8 @@ def generate_cover_image(api_key: str, image_prompt: str, out_path: Path, title_
                             save_resized_jpg(img_bytes, out_path)
                             print(f"[ok] Imagem gerada via {gm_model}.")
                             return
+            else:
+                print(f"[warn] {gm_model} retornou HTTP {resp.status_code}: {resp.text[:200]}")
         except Exception as exc:
             print(f"[warn] {gm_model} falhou: {exc}")
 
