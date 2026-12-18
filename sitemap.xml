@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://calculadoradeobraonline.com.br/artigos/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -171,6 +171,12 @@
   <url>
     <loc>https://calculadoradeobraonline.com.br/artigos/como-calcular-argamassa-colante-ac1-ac2-ac3-m2</loc>
     <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://calculadoradeobraonline.com.br/artigos/como-evitar-trincas-e-fissuras-no-reboco</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
