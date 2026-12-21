@@ -134,5 +134,13 @@
     "primary_calculator": "reboco",
     "word_count": 820,
     "published_at": "2026-12-18"
+  },
+  {
+    "slug": "assentamento-piso-diagonal-vs-reto-calculo-perda",
+    "title": "Piso em Diagonal ou Reto? Como Calcular a Quantidade e a Margem de Perda para Cada Paginação",
+    "topic": "Análise técnica comparativa entre o assentamento de piso reto e diagonal, focando no cálculo de desperdício, margem de sobra e consumo de materiais.",
+    "primary_calculator": "piso",
+    "word_count": 1260,
+    "published_at": "2026-12-21"
   }
 ]
