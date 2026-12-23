@@ -34,6 +34,7 @@ ALLOWED_EXTERNAL_HOSTS = {
     "fonts.googleapis.com",
     "fonts.gstatic.com",
     "cdn.jsdelivr.net",
+    "static.cloudflareinsights.com",
 }
 
 VOID_TAGS = {
