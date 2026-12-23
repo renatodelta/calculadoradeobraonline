@@ -142,5 +142,13 @@
     "primary_calculator": "piso",
     "word_count": 1260,
     "published_at": "2026-12-21"
+  },
+  {
+    "slug": "como-calcular-quantidade-de-tinta-por-m2",
+    "title": "Como calcular a quantidade de tinta por m²: Guia de rendimento e demãos",
+    "topic": "Guia técnico sobre cálculo de tinta por metro quadrado, abrangendo rendimento, demãos, descontos de vãos e preparo de superfícies para evitar desperdícios.",
+    "primary_calculator": "tinta",
+    "word_count": 1071,
+    "published_at": "2026-12-23"
   }
 ]
