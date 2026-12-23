@@ -40,5 +40,11 @@
     "name": "Calculadora de Tinta",
     "auto_generated": true,
     "published_at": "2026-11-28"
+  },
+  {
+    "slug": "contrapiso",
+    "name": "Calculadora de Contrapiso",
+    "auto_generated": true,
+    "published_at": "2026-12-22"
   }
 ]
